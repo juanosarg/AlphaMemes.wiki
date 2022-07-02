@@ -22,8 +22,8 @@ This is the funeral framework extension to expand functionality.
 * corpseRitualRoleID - This is if for some reason you want the Role ID for the corpse to be something other then "AM_RitualRoleCorpse" wouldn't recommend it.
 * allowAnimals - if true make sure to include and setup animalObligationTrigger
 
-**animalObligationTrigger**
-This class (RitualObiligationTrigger_Animals) is specific to animal funerals and has its own set of conflicts. 
+### RitualObiligationTrigger_Animals - animalObligationTrigger
+This class is specific to animal funerals and has its own set of conflicts. 
 Automatically excludes Hunted, Slaughtered, and sacrificed animals.
 * bondedAnimals - Creates the obligation for bonded animals. This will also add the bonded animals master to target B of the obligation. I've not implemented anything off of this, but can open up options if one is inclined.
 * veneratedAnimals - Creates obligation for venerated animals
@@ -31,8 +31,8 @@ Automatically excludes Hunted, Slaughtered, and sacrificed animals.
 * allAnimals - Creates obligation for all animals - Wouldn't recommend turning this on, it would create a tonne of obligations should a raid end up in your pen animals.
 * animalConflicts - This is a FuneralFramework_SpecialConflicts class, that applies only to the triggering of animal funerals. Full details about that class below.
 
-**specialConflicts**
-This class (FuneralFramework_SpecialConflicts) extends the functionality for adding conflicts to a ritual beyond just conflicting memes. Also used by animals to handle conflicts specific to the animal side.
+### FuneralFramework_SpecialConflicts - specialConflicts
+This class extends the functionality for adding conflicts to a ritual beyond just conflicting memes. Also used by animals to handle conflicts specific to the animal side.
 * conflictingPreceptDefs - Can be any PreceptDef not just rituals. Rituals listed here will be replaced if the extension <replaceConflictRituals> is true.
 * conflictingMemes - This is only applicable to the animal implementation of this class as otherwise it's handled by the precept def.
 * researchNeeded - This is only applicable to fluid ideos. However for fluid ideos it will prevent adding it without the associated research
