@@ -15,7 +15,7 @@ Notable fields:
 * receivesExpectationsQualityOffset - This affects the outcome chances. Further details in the outcomeDef
 
 ### FuneralPreceptExtension
-This is the funeral framework extension to expand functionality.
+This is the main extension to define extra components of ritual
 
 * isColonistFuneral - if the obligation is going to trigger on a member of the ideology dying. This needs to be true.
 * replaceConflictRituals - If true this will allow both players and the random generation to replace vanilla funeral with this funeral automatically. *Random will always be vanilla funeral
