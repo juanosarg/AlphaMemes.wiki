@@ -12,6 +12,7 @@ Notable fields:
 * associatedMemes - This affects the UI and the random generation of an ideology. It will always try to add the ritual if it's associated.
 * requiredMemes - Mostly self explanatory, however like associated memes random generation will add it every time. _*There's a bug in Rimworld with this one, on a fluid ideology if you add the related meme in reformation it will add this ritual without filling from ritual pattern causing a null ritual. I've reported it, and fixed it within my framework._
 * countsTowardsPreceptLimit - This only affects random generation, not a way to make it not count towards the 6 ritual limit.
+* receivesExpectationsQualityOffset - This affects the outcome chances. Further details in the outcomeDef
 
 ### FuneralPreceptExtension
 This is the funeral framework extension to expand functionality.
@@ -65,8 +66,8 @@ Use this for funerals, ideally with the ID AM_RitualRoleCorpse. Cant handle maxc
 List all the role classes you want to be able to assign. No role for Spectators. Not sure if there's any hard limit on how many. Haven't noticed one.
 
 ### RitualStage
-This class defines the what, when and how the ritual progresses. One key thing to keep in mind with these, is at runtime they are all set in stone the second the ritual is started. Which is very annoying for positions.
-There's a tonne packed into these, I'm not going to cover the related classes here. Just their fields.
+This class defines the what, when and how the ritual progresses. One key thing to keep in mind with these, is at runtime they are all set in stone the second the ritual is started. Which is very annoying for positions, but likely also means no conditional stages.
+There's a tonne packed into these, I'm not going to fully cover the related classes here. Just their fields.
 
 **Notable Fields:** *Each class might have their own specific fields, these are the generic ones.
 * defaultDuty - Applies to anyone not specifically defined in roleBehaviors. Basically spectating, but can be used to add some extra things.
@@ -74,5 +75,36 @@ There's a tonne packed into these, I'm not going to cover the related classes he
 * roleBehaviors - This is to define what the specific roles are to be doing. Doing so through dutyDef primarily, which we'll get to.
    * customPositions - Defines where they should stand, but important to know its set when ritual starts. So if the thing you are using as a position might move, it's not going to be where they were when you started.
    * speakerInteraction - This just affects what the pawn is saying in the chat windows
-* postAction/preAction - They are the same. I haven't determined why, but they always trigger at the same time at the end of the stage. They are highly specific so I wont cover details here. They're quite flexible, however make sure that action doesn't destroy anyone involved. It will end the ritual immediately.
+* postAction/preAction - They are the same. I haven't determined why, but they always trigger at the same time at the end of the stage. They are highly specific so I wont cover details. 
+    * They're quite flexible, however make sure that action doesn't destroy anyone involved. It will end the ritual immediately. 
+    * One limitation is they aren't lists, so if you are wanting to do multiple actions, you'll need to make your own class that does it all.
 
+## RitualOutcomeEffectDef
+This covers everything that happens the tick the ritual ends. Has its own comps that don't work like other comps just to be confusing. There's no properties to these comps.
+
+**Notable Fields:**
+* allowAttachableOutcome - This allows outcomes like Colonist joins, ancient complex etc. I leave false as my rituals usually have their own specific rewards.
+* outcomeChances - Defines the ThoughtDef they will receive, the basic description, and the chance of the outcomes. For the outcomes the chance you put is the floor/ceiling based on the comps. So 0.05 of terrible will never go lower then 0.05. Vice versa for amazing. You can override this behavior in your own worker class if you wish.
+* comps - These define what affects the quality of the ritual. Which gets used in determining the real outcome chances.
+    * These are all highly specific, so not fully covering here. Though these dont really work like other comps. They dont have properties
+    * Expectations Comp applies based on the Precept Def field receivesExpectationsQualityOffset for reasons... So if you dont want that offset set it to false there
+
+### OutcomeEffectExtension
+Extends functionality to add things like spawning items. See the actual worker class documentation for extra details on how they work.
+
+**Notable Fields:**
+* stripcorpse - Whether to strip the corpse before the pawn is destroyed. (There's also a stage action I've added for this if you'd rather it happen at a certain time)
+* roleToSpawnOn - String of the role ID for the WHERE the stuff should spawn. Its default to corpse, but that might not always be right.
+* bestOutcomeDesc/worstOutcomeDesc - If you want a custom description using your own tagged strings.
+* outcomeSpawners - Class requires its own page. But this is also a list, because I think I hate myself or something... But can define multiple things to spawn with different rules and stuff.
+
+## RitualObligationTargetFilterDef
+This defines where the ritual starts, and any criteria on if it can be started there. Eg powered. The def itself is quite limited. Most of the specifics need to be handled in the workerclass
+**Notable Fields:**
+* thingDefs - This is to specify what can be used for this ritual. If you want to add something to an existing ritual you can patch it in here.
+* colonistThingsOnly - Defaults to true, set it to false if you want the thing to be something natural like a tree.
+
+### ObligationTargetExtension
+Small extension that combined with RitualObligationTargetWorker_FuneralThingExtended workerclass allows for the following.
+* filters - List of RitualObligationTargetFilterDef to check multiple filters without having to duplicate classes.
+* validCorpse - Not in main branch yet, however its a way to ensure the corpse meets the correct criteria still. Very specific use cases. Class RitualObligationTarget_CorpseStillValid
