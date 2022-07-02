@@ -1,5 +1,3 @@
-# Funeral Framework Defs
-
 This outlines the minimum XML Defs necessary to add a ritual. Their fields, what those fields do, and the classes directly related to those fields. As well as my extensions specific to funerals.
 
 ## PreceptDef
