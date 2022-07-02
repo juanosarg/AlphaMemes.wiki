@@ -1,2 +1,0 @@
-# RitualBehaviorWorker_FuneralFramework
-
