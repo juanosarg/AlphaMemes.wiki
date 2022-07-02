@@ -108,4 +108,13 @@ This defines where the ritual starts, and any criteria on if it can be started t
 ### ObligationTargetExtension
 Small extension that combined with RitualObligationTargetWorker_FuneralThingExtended workerclass allows for the following.
 * filters - List of RitualObligationTargetFilterDef to check multiple filters without having to duplicate classes.
-* validCorpse - Not in main branch yet, however its a way to ensure the corpse meets the correct criteria still. Very specific use cases. Class RitualObligationTarget_CorpseStillValid
+* validCorpse - Not in main branch yet, however its a way to ensure the corpse meets the correct criteria at the time of ritual start. Very specific use cases. Class RitualObligationTarget_CorpseStillValid
+
+
+***
+## DutyDef
+Not explicitly required as there is a library from base rituals and mine to use. But I'll quickly outline what I've learned with these.
+* subNodes - These are the Jobgivers, they will also need their own JobDef and Driver most likely. As you likely need to add the Ritual Tag arrived.
+   * I've had a lot of issues with these trying to create jobs infinitely, even if there's a subnode for idle. I as of yet have not been able to trace exactly why. So make sure your jobgiver returns null if they have already arrived. Or similar protections. (I notice all vanilla ones have this or something similar so I suspect the issue is not unique to my jobgivers.
+   * Mine, and all the Vanilla ones use the mindstate duty targets. Which is all set by the lordtoil_Ritual. Which is A Position Cell, B Second focus for stage from stage behavior C Ritual selected target. Which should be a thing.
+   * Watch the 2nd focus as it can be null.
