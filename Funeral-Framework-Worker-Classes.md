@@ -32,3 +32,66 @@ Called after the Dialog_BeingRitual is confirmed
 * int stuffCount - same as above.
 
 
+***
+# RitualOutcomeEffectWorker_FuneralFramework
+
+This handles all of the effects of the rituals, expanding the functionality. There's a lot that could be overridden in this class, I only do ApplyExtraOutcome then call my stuff
+## Methods
+
+### ApplyExtraOutcome
+This calls all the subsequent methods to handle the various outcomes. Is called by base Apply.
+* pawn here is the roleToSpawn on extension. Which is corpse unless specificed otherwise
+* Calls all the outcome spawners to build a list of things to spawn, as well as destroy an requisite material
+
+### ExtraOutcomeDesc 
+Allows for an extra description about best or worse result. Tagged strings from the def extension.
+
+### ApplyOn
+Handles Striping corpse if true on extension, the spawning of the items, destroying the corpse after.
+
+### OutcomeChanceWorst
+Just a simple method to find out if it's the worst result in the ritual. Base game only has a check for best result so this is just doing that in reverse.
+
+
+***
+# RitualObligationTargetWorker_FuneralThingExtended
+This worker basically just exists because the Precept_Ritual doesn't have the targetfilter as a list. List of filters defined by the mod extension. Then through harmony, after the initial pattern fill. It will create and initialize those filters.
+
+## Methods
+
+### initFilters 
+Called through harmony is creates the instance of the filters and fills in ritual. These get exposed as well.
+
+### GetTargets
+Enumerable of all the subfilters results
+
+### CanUseTargetInternal
+* Creates a concatenated string of all the reasons it cant be used from the subfilters. 
+* Also checks the validCorpse of the extension to see if that's a fail reason.
+* General warning about this method (not unique to this class). It actually gets called constantly when targeting things when there's active obligations. So be careful with what you are checking. It's once per frame as part of the show gizmo I believe.
+
+### GetTargetInfos
+* Called in the ritual foundation/reformation UI. As well as when the obligations are made.
+* obligation is null for when its getting called via the UI part. So just be aware of that if you want to make a tagged string return.
+* Creates a concatenated string of all the requirements.
+
+# RitualObligationTargetWorker_HaveRequiredStuff
+This is the only other Target worker I'll describe in detail. As most of them are specific, or clear enough what they'll do.
+
+## Methods
+
+### CanUseTargetInternal
+* Builds a string of missing materials using the spawners in the outcome effect def extension.
+* This is one where the fact it gets called constantly is very relevant. As doing potentially multiple searches on the resource counter per frame could get costly. 
+* To counteract this, the spawners cache a found stuff and only recheck against resource counter that specific stuff. But unfortunately, if stuff cant be found it will be checking a lot.
+
+### GetTargetInfos
+* Builds a string of all required stuff from the outcome extension spawners. 
+
+# RitualObligationTargetWorker_HaveRequiredThings
+Basically the same as Requires stuff. But for things. I might combine them if/when I redo ThingstoSpawn.
+
+# RitualObligationTargetWorker_FuneralThingNeedsPower
+Self explanatory, for things with power comp.
+
+ 
