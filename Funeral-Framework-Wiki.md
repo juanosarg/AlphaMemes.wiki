@@ -4,6 +4,7 @@ Welcome to the Funeral Framework wiki, in it's home Alpha Memes. This wiki conta
 
 [Example of What's Possible](https://gfycat.com/beautifuldeadballoonfish)
 
+Code by Allie, All art is by Sarg who definitely didn't laugh at my attempt.
 # Features
 A new way to (dis)honour our dead pawns
 
@@ -45,4 +46,3 @@ The ritual UI and assignments is not limited to the pesky living. Allowing much 
 * Lead by your moralist, assisted by your best Geneticist in extracting the Genome.
 * Allows Animals
 
-- Code by Allie, All art is by Sarg who definitely didn't laugh at my attempt.
