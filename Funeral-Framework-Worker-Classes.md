@@ -34,8 +34,9 @@ Called after the Dialog_BeingRitual is confirmed
 
 ***
 # RitualOutcomeEffectWorker_FuneralFramework
+This handles all of the effects of the rituals, expanding the functionality. There's a lot that could be overridden in this class, I only do ApplyExtraOutcome then call my methods.
 
-This handles all of the effects of the rituals, expanding the functionality. There's a lot that could be overridden in this class, I only do ApplyExtraOutcome then call my stuff
+All the derived classes from this are specific to the ritual in question so I wont document them. But essentially they are just modifying one of the methods called via ApplyExtraOutcome to do specific things.
 ## Methods
 
 ### ApplyExtraOutcome
