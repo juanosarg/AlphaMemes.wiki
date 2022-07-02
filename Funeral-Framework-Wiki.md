@@ -7,10 +7,10 @@ Welcome to the Funeral Framework wiki, in it's home Alpha Memes. - Created by Al
 A new way to (dis)honour our dead pawns
 
 ## Animal Funerals!
-Now we can hold a service for our beloved animals with all the same effects.
+Now we can hold a service for our beloved animals with all the same effects. Works with Vanilla's Funeral as well, if your animal deserves the best sarcophagus possible. As they should.
 
 ## Funerals Not Restricted to Graves
-The ritual UI and assignments is not limited to pesky living pawns. Allowing much more creativity and flexibility for what can be done with a ritual.
+The ritual UI and assignments is not limited to the pesky living. Allowing much more creativity and flexibility for what can be done with a ritual.
 
 ## 5 new Funerals
 ### Cremation Funeral - Return your pawns to dust, and get a nice urn to remember them by.
