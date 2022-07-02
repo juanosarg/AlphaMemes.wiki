@@ -1,8 +1,9 @@
-Welcome to the Funeral Framework wiki, in it's home Alpha Memes. - Created by Allie.
+Welcome to the Funeral Framework wiki, in it's home Alpha Memes. This wiki contains Full details of how it works, and my mad woman ramblings of how rituals in general work behind the scenes. In case you are also crazy enough to tackle making rituals do something they weren't designed for.
 
 ![](https://i.imgur.com/d71SIjZ.png)
 
 [Example of What's Possible](https://gfycat.com/beautifuldeadballoonfish)
+
 # Features
 A new way to (dis)honour our dead pawns
 
@@ -43,3 +44,5 @@ The ritual UI and assignments is not limited to the pesky living. Allowing much 
 * Done at a Genome Extractor Bench
 * Lead by your moralist, assisted by your best Geneticist in extracting the Genome.
 * Allows Animals
+
+- Code by Allie, All art is by Sarg who definitely didn't laugh at my attempt.
