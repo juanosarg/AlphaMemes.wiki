@@ -39,3 +39,13 @@ This class (FuneralFramework_SpecialConflicts) extends the functionality for add
 
 Small note, for the sake of UI space. It displays conflicting precepts if any. If not then it will display research needed.
 
+## RitualPatternDef
+This bridges the gap between precept and the actual running of the ritual
+### Notable Fields
+* maxTechLevel - For some reason this isn't part of the PreceptDef, but it allows you to set something tribal only (Neolithic). Also only thing I've noticed that completely hides a ritual from the Add Ritual UI conditionally.
+* ritualObligationTriggers - This doesn't affect animals see their trigger in PreceptDef. The base game member died works just fine for most. However you can make your own for additional criteria (That applies only at time of death).
+* The rest define the specific defs for that funeral. I recommend creating unique defs for all of them.
+
+## RitualBehaviorDef
+This is basically the script for the ritual. There's a lot of specific parts of this. I might do a more detailed breakdown of what I know about all the nitty gritty elsewhere. For now just covering the key details.
+
