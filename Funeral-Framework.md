@@ -1,6 +1,6 @@
-# Funeral Framework Basics
+# Funeral Framework Defs
 
-Creating a new funeral or ritual requires the following defs.
+This outlines the minimum XML Defs necessary to add a ritual. Their fields, what those fields do, and the classes directly related to those fields. As well as my extensions specific to funerals.
 
 ## PreceptDef
 This def contains all of the important info for how it will appear on the add ritual screen.
@@ -8,6 +8,7 @@ This def contains all of the important info for how it will appear on the add ri
 Notable fields:
 * ritualPatternBase - This is the next def in the chain, contains all the instructions for the actual ritual
 * alsoAdds - This will add that ritual PreceptDef, useful for no corpse funerals. The ritual it also adds should probably not be visible so it doesnt count against the 6 limit
+* exclusionTags - In theory this can be used to create conflicting precepts. But it requires patching your exclusion tag onto every other Def. Also it doesnt actually get called in certain situations related to rituals making it useless.
 * conflictingMemes - Does what it says on the tin
 * associatedMemes - This affects the UI and the random generation of an ideology. It will always try to add the ritual if it's associated.
 * requiredMemes - Mostly self explanatory, however like associated memes random generation will add it every time. _*There's a bug in Rimworld with this one, on a fluid ideology if you add the related meme in reformation it will add this ritual without filling from ritual pattern causing a null ritual. I've reported it, and fixed it within my framework._
@@ -36,7 +37,7 @@ Automatically excludes Hunted, Slaughtered, and sacrificed animals.
 ### FuneralFramework_SpecialConflicts
 Field : specialConflicts
 This class extends the functionality for adding conflicts to a ritual beyond just conflicting memes. Also used by animals to handle conflicts specific to the animal side.
-* conflictingPreceptDefs - Can be any PreceptDef not just rituals. Rituals listed here will be replaced if the extension <replaceConflictRituals> is true.
+* conflictingPreceptDefs - Can be any PreceptDef not just rituals. Rituals listed here will be replaced if the extension <replaceConflictRituals> is true. (Small note here, exclusion tags exist on the main PreceptDef. But its much more limited, and the place it gets used doesnt even get called half the time for rituals)
 * conflictingMemes - This is only applicable to the animal implementation of this class as otherwise it's handled by the precept def.
 * researchNeeded - This is only applicable to fluid ideos. However for fluid ideos it will prevent adding it without the associated research
 
