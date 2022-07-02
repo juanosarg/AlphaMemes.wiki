@@ -33,8 +33,8 @@ Automatically excludes Hunted, Slaughtered, and sacrificed animals.
 
 **specialConflicts**
 This class (FuneralFramework_SpecialConflicts) extends the functionality for adding conflicts to a ritual beyond just conflicting memes. Also used by animals to handle conflicts specific to the animal side.
-<conflictingPreceptDefs> - Can be any PreceptDef not just rituals. Rituals listed here will be replaced if the extension <replaceConflictRituals> is true.
-<conflictingMemes> - This is only applicable to the animal implementation of this class as otherwise it's handled by the precept def.
-<researchNeeded> - This is only applicable to fluid ideos. However for fluid ideos it will prevent adding it without the associated research
+* <conflictingPreceptDefs> - Can be any PreceptDef not just rituals. Rituals listed here will be replaced if the extension <replaceConflictRituals> is true.
+* <conflictingMemes> - This is only applicable to the animal implementation of this class as otherwise it's handled by the precept def.
+* <researchNeeded> - This is only applicable to fluid ideos. However for fluid ideos it will prevent adding it without the associated research
 Small note, for the sake of UI space. It displays conflicting precepts if any. If not then it will display research needed.
 
