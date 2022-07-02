@@ -17,6 +17,7 @@ The ritual UI and assignments is not limited to the pesky living. Allowing much 
 * Done at a Crematorium or with VFE Vikings, a Funeral Pyre.
 * Lead by your moralist, assisted by your best artist in making the urn.
 * Urn will retain the information of who it contains.
+* Can make it out of whatever stone of your choice.
 * Allows animals
 
 ### Blast Off Funeral - When your pawn deserves a Sky burial
