@@ -1,8 +1,8 @@
-Welcome to the Funeral Framework wiki, in it's home Alpha Memes. This wiki contains Full details of how it works, and my mad woman ramblings of how rituals in general work behind the scenes. In case you are also crazy enough to tackle making rituals do something they weren't designed for.
+Welcome to the Funeral Framework wiki, in it's home Alpha Memes. This wiki contains Full details of how it works, and my mad woman ramblings of how rituals in general work behind the scenes. In case you are also crazy enough to tackle making rituals do something they weren't designed for. [Example of What's Possible](https://gfycat.com/beautifuldeadballoonfish)
 
 ![](https://i.imgur.com/d71SIjZ.png)
 
-[Example of What's Possible](https://gfycat.com/beautifuldeadballoonfish)
+
 
 Code by Allie, All art is by Sarg who definitely didn't laugh at my attempt.
 # Features
