@@ -24,6 +24,8 @@ This is to return the pawn and roleId for assignment purposes. So that the UI wi
 
 Also just remember we have a dead pawn inside the pawns passed so watch out for that.
 
+I believe there might have been a way to do this with a custom RitualRole but this seemed easier.
+
 # RitualOutcomeComp_Crafter
 This is to have a comp based on the defined skill in def.
 
