@@ -17,10 +17,12 @@ Notable fields:
 This is the main extension to define extra components of ritual
 
 * isColonistFuneral - if the obligation is going to trigger on a member of the ideology dying. This needs to be true.
-* replaceConflictRituals - If true this will allow both players and the random generation to replace vanilla funeral with this funeral automatically. 
-* __weighting - Float weighting that this ritual will be chosen. If associated meme in ideo its 5x this value. Vanilla funeral = 100f
+* replaceConflictRituals - If true this will allow both players and the random generation to replace vanilla funeral with this funeral automatically.
 * addNoCorpseFuneral - Set this true if you are adding the generic NoCorpse "AM_FuneralNoCorpse". It makes that added funeral have the same name as this ritual
 * corpseRitualRoleID - This is if for some reason you want the Role ID for the corpse to be something other then "AM_RitualRoleCorpse" wouldn't recommend it.
+* _weighting - Float weighting that this ritual will be chosen. Vanilla funeral = 100f
+* Dictionary<StyleCategoryDef,float> associatedStyle - Dictionary of additive modifiers for weighting if ideo has associated style categorydefs. 
+* Dictionary<MemeDef, float> associatedMemes - - Dictionary of additive modifiers for weighting if ideo has associated Memedefs. Did it this way as it was cleaner then just x5 for associated as part of the main def. Main def's associated also does very little.
 * allowAnimals - if true make sure to include and setup animalObligationTrigger
 
 ### RitualObiligationTrigger_Animals
