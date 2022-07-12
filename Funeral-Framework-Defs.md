@@ -102,6 +102,11 @@ Extends functionality to add things like spawning items. See the actual worker c
 
 ## RitualObligationTargetFilterDef
 This defines where the ritual starts, and any criteria on if it can be started there. Eg powered. The def itself is quite limited. Most of the specifics need to be handled in the workerclass
+
+### Warning about the workerclass
+For this, it gets called bare minimum 1 time per frame, per ritual. If there's an active obligation for this funeral, it can get called n*active obligation+1 per ritual. I have moved any of the stuff/thing checks to Behavior CanStartNow. It gets called via the gizmo only 1 per ritual per frame, which helps performance a tonne. If you have to have obligation specific data for your filter, utilize some caching if its going to be doing much.
+The issues with this became much more noticeable once I allowed multiple funerals
+
 **Notable Fields:**
 * thingDefs - This is to specify what can be used for this ritual. If you want to add something to an existing ritual you can patch it in here.
 * colonistThingsOnly - Defaults to true, set it to false if you want the thing to be something natural like a tree.
