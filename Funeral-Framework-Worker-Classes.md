@@ -69,7 +69,8 @@ Enumerable of all the subfilters results
 ### CanUseTargetInternal
 * Creates a concatenated string of all the reasons it cant be used from the subfilters. 
 * Also checks the validCorpse of the extension to see if that's a fail reason.
-* General warning about this method (not unique to this class). It actually gets called constantly when targeting things when there's active obligations. So be careful with what you are checking. It's once per frame as part of the show gizmo I believe.
+* General warning about this method (not unique to this class). It actually gets called constantly when targeting things when there's active obligations. So be careful with what you are checking. It's once per frame as part of the show gizmo I believe. - Update, its worse then 1 per frame. its minimum 2 per frame if it returns success. if it fails its will run x*activeobligations per ritual. Which with many funerals allowed all making obligations. It got very out of hand fast. Use BehaviorWorker CanStart for anything even remotely heavy its not called nearly as often. If you need specific obligation info and specific target info, then utilize some caching.
+
 
 ### GetTargetInfos
 * Called in the ritual foundation/reformation UI. As well as when the obligations are made.
